@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#14261C</color>
+    <color name="primary">#2FBF71</color>
+    <color name="primary_dark">#1E8E5A</color>
+    <color name="accent">#3FD684</color>
+    <color name="tint">#1C3226</color>
+    <color name="tint_2">#182A21</color>
+    <color name="ink">#EAF3ED</color>
+    <color name="muted">#8FA69A</color>
+    <color name="border">#2A4436</color>
+    <color name="danger">#E8735F</color>
+    <color name="warn">#F0BC5C</color>
+</resources>

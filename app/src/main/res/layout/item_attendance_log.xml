@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_input_field"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp">
+
+    <ImageView
+        android:id="@+id/ivLogAvatar"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_circle_white"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_camera" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="10dp">
+
+        <TextView
+            android:id="@+id/tvLogName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Full Name"
+            android:textColor="@color/ink"
+            android:textSize="11.5sp"
+            android:fontFamily="@font/poppins_medium" />
+
+        <TextView
+            android:id="@+id/tvLogTimes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="In 8:58 AM · Out —"
+            android:textColor="@color/muted"
+            android:textSize="9.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="1dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvLogStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="On time"
+        android:textSize="9sp"
+        android:fontFamily="@font/poppins_medium"
+        android:paddingStart="9dp"
+        android:paddingEnd="9dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:background="@drawable/bg_pill_on"
+        android:textColor="@color/primary_dark" />
+
+</LinearLayout>

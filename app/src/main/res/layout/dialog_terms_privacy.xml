@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Terms and Conditions &amp; Data Privacy Notice"
+        android:textColor="@color/ink"
+        android:textSize="15sp"
+        android:fontFamily="@font/poppins_semibold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_input_field"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/muted"
+            android:textSize="11sp"
+            android:lineSpacingExtra="3dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="By registering an account on the LabTech Attendance System, you agree to use this application solely for the purpose of recording and monitoring LabTech Office staff attendance at the University of Caloocan City.\n\nAll information you provide, including your full name, student number, campus, program, and email address, will be collected, processed, and stored by the LabTech Office in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173) and its Implementing Rules and Regulations.\n\nYour personal data will be used exclusively for identity verification, attendance monitoring, and related administrative purposes within the University of Caloocan City. It will not be shared with third parties outside the University without your consent, except when required by law.\n\nYou have the right to access, correct, and, where applicable, request the deletion of your personal data, subject to the University's record-keeping requirements.\n\nYour system-generated password will be sent to the email address you provided. Keep this password confidential and change it upon first login.\n\nBy checking the box below and proceeding, you confirm that you have read, understood, and agree to these Terms and Conditions and to the collection and processing of your personal data as described above." />
+
+    </ScrollView>
+
+    <CheckBox
+        android:id="@+id/cbAgree"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I have read and agree to the Terms and Conditions and Data Privacy Policy."
+        android:textColor="@color/ink"
+        android:textSize="11sp"
+        android:fontFamily="@font/poppins_regular"
+        android:buttonTint="@color/primary"
+        android:layout_marginTop="14dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp">
+
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:textColor="@color/muted"
+            android:backgroundTint="@color/tint_2"
+            app:cornerRadius="12dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnAgreeRegister"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:text="Agree &amp; Register"
+            android:textAllCaps="false"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary"
+            app:cornerRadius="12dp"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

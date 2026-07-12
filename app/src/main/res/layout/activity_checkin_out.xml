@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootCheckInOut"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Header -->
+        <ImageView
+            android:id="@+id/ivHeaderLogo"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ucc"
+            android:scaleType="centerInside"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="22dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvHeaderLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LabTech Attendance System"
+            android:textColor="@color/muted"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginStart="6dp"
+            app:layout_constraintStart_toEndOf="@id/ivHeaderLogo"
+            app:layout_constraintTop_toTopOf="@id/ivHeaderLogo"
+            app:layout_constraintBottom_toBottomOf="@id/ivHeaderLogo"
+            app:layout_constraintEnd_toStartOf="@id/headerRight" />
+
+        <TextView
+            android:id="@+id/tvHeaderName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Guest"
+            android:textColor="@color/ink"
+            android:textSize="15sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivHeaderLogo" />
+
+        <FrameLayout
+            android:id="@+id/headerRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="22dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/ivHeaderLogo"
+            app:layout_constraintBottom_toBottomOf="@id/tvHeaderName">
+
+            <Button
+                android:id="@+id/btnSignIn"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Sign in"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                app:cornerRadius="10dp" />
+
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_circle_white"
+                android:padding="1dp"
+                android:src="@drawable/ic_camera"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:contentDescription="Account menu" />
+
+        </FrameLayout>
+
+        <!-- Clock card -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clockCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_clock_card"
+            android:padding="22dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginStart="22dp"
+            android:layout_marginEnd="22dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvHeaderName">
+
+            <TextView
+                android:id="@+id/tvDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Monday, July 13 · Live"
+                android:textColor="@color/tint"
+                android:textSize="10.5sp"
+                android:fontFamily="@font/poppins_medium"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="09:41:00 AM"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginTop="4dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDay" />
+
+            <EditText
+                android:id="@+id/etStaffNumber"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_input_field"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:hint="Enter Student Number or Staff ID"
+                android:textColorHint="@color/muted"
+                android:textColor="@color/ink"
+                android:textSize="12sp"
+                android:fontFamily="@font/poppins_regular"
+                android:inputType="text"
+                android:singleLine="true"
+                android:imeOptions="actionDone"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvClock" />
+
+            <Button
+                android:id="@+id/btnTimeIn"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:text="Time In"
+                android:textAllCaps="false"
+                android:textSize="12.5sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/primary_dark"
+                android:backgroundTint="@color/white"
+                app:cornerRadius="12dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnTimeOut"
+                app:layout_constraintTop_toBottomOf="@id/etStaffNumber"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnTimeOut"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:text="Time Out"
+                android:textAllCaps="false"
+                android:textSize="12.5sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary_dark"
+                app:cornerRadius="12dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toEndOf="@id/btnTimeIn"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etStaffNumber"
+                android:layout_marginStart="8dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Today's log -->
+        <TextView
+            android:id="@+id/tvLogHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Today's log"
+            android:textColor="@color/ink"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="24dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/clockCard" />
+
+        <TextView
+            android:id="@+id/tvLogEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No attendance logs yet today."
+            android:textColor="@color/muted"
+            android:textSize="11.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLogHeader" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTodayLog"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="22dp"
+            android:layout_marginEnd="22dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="24dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLogHeader" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

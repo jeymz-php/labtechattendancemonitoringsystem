@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">LabTech Attendance Monitoring System</string>
+
+    <string-array name="campus_array">
+        <item>Main Campus</item>
+        <item>Congressional Extension Campus</item>
+        <item>Camarin Extension Campus</item>
+        <item>Bagong Silang Campus</item>
+    </string-array>
+
+    <string-array name="program_array">
+        <item>BS in Information Technology</item>
+        <item>BS in Computer Science</item>
+        <item>BS in Information Systems</item>
+        <item>BS in Entertainment and Multimedia Computing</item>
+    </string-array>
 </resources>

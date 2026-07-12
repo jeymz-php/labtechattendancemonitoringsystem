@@ -160,7 +160,7 @@
                 android:background="@android:color/transparent"
                 android:paddingStart="14dp"
                 android:paddingEnd="8dp"
-                android:hint="20220977-N"
+                android:hint="202XXXXX-X"
                 android:textColorHint="@color/muted"
                 android:textColor="@color/ink"
                 android:textSize="12.5sp"

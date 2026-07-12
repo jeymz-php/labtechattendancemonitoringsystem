@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +14,8 @@ import com.bumptech.glide.Glide;
 public class MyAccountActivity extends AppCompatActivity {
 
     private SessionManager session;
+    private ImageView ivProfileAvatar;
+    private TextView tvProfileName, tvProfileSub, tvProfileBadge, tvCampusValue, tvProgramValue, tvEmailValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,17 +32,51 @@ public class MyAccountActivity extends AppCompatActivity {
         }
 
         TextView btnBack = findViewById(R.id.btnBack);
-        ImageView ivProfileAvatar = findViewById(R.id.ivProfileAvatar);
-        TextView tvProfileName = findViewById(R.id.tvProfileName);
-        TextView tvProfileSub = findViewById(R.id.tvProfileSub);
-        TextView tvProfileBadge = findViewById(R.id.tvProfileBadge);
-        TextView tvCampusValue = findViewById(R.id.tvCampusValue);
-        TextView tvProgramValue = findViewById(R.id.tvProgramValue);
-        TextView tvEmailValue = findViewById(R.id.tvEmailValue);
+        ivProfileAvatar = findViewById(R.id.ivProfileAvatar);
+        tvProfileName = findViewById(R.id.tvProfileName);
+        tvProfileSub = findViewById(R.id.tvProfileSub);
+        tvProfileBadge = findViewById(R.id.tvProfileBadge);
+        tvCampusValue = findViewById(R.id.tvCampusValue);
+        tvProgramValue = findViewById(R.id.tvProgramValue);
+        tvEmailValue = findViewById(R.id.tvEmailValue);
         Button btnLogoutAccount = findViewById(R.id.btnLogoutAccount);
+        LinearLayout rowMySchedule = findViewById(R.id.rowMySchedule);
+        LinearLayout rowAttendanceLogs = findViewById(R.id.rowAttendanceLogs);
+        LinearLayout rowEditProfile = findViewById(R.id.rowEditProfile);
+        LinearLayout rowChangePassword = findViewById(R.id.rowChangePassword);
 
         btnBack.setOnClickListener(v -> finish());
 
+        rowMySchedule.setOnClickListener(v ->
+                startActivity(new Intent(MyAccountActivity.this, MyScheduleActivity.class)));
+
+        rowAttendanceLogs.setOnClickListener(v ->
+                startActivity(new Intent(MyAccountActivity.this, AttendanceLogsActivity.class)));
+
+        rowEditProfile.setOnClickListener(v ->
+                startActivity(new Intent(MyAccountActivity.this, EditProfileActivity.class)));
+
+        rowChangePassword.setOnClickListener(v ->
+                startActivity(new Intent(MyAccountActivity.this, ChangePasswordActivity.class)));
+
+        btnLogoutAccount.setOnClickListener(v -> {
+            session.clearSession();
+            Intent intent = new Intent(MyAccountActivity.this, CheckInOutActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
+
+        bindProfile();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        bindProfile();
+    }
+
+    private void bindProfile() {
         tvProfileName.setText(session.getFullName());
         tvProfileSub.setText(session.getProgram() + " · LabTech Staff");
         tvProfileBadge.setText("Staff ID " + session.getStaffId());
@@ -53,14 +90,8 @@ public class MyAccountActivity extends AppCompatActivity {
                     .circleCrop()
                     .placeholder(R.drawable.ic_camera)
                     .into(ivProfileAvatar);
+        } else {
+            ivProfileAvatar.setImageResource(R.drawable.ic_camera);
         }
-
-        btnLogoutAccount.setOnClickListener(v -> {
-            session.clearSession();
-            Intent intent = new Intent(MyAccountActivity.this, CheckInOutActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-            finish();
-        });
     }
 }

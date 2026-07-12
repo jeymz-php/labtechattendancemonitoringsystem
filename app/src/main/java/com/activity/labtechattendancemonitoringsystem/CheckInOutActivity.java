@@ -58,6 +58,14 @@ public class CheckInOutActivity extends AppCompatActivity {
 
         EdgeToEdgeUtils.apply(this, findViewById(R.id.rootCheckInOut), true);
 
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                androidx.core.app.ActivityCompat.requestPermissions(this,
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 200);
+            }
+        }
+
         session = new SessionManager(this);
 
         tvClock = findViewById(R.id.tvClock);
@@ -201,6 +209,10 @@ public class CheckInOutActivity extends AppCompatActivity {
                     Toast.makeText(CheckInOutActivity.this,
                             name + " — " + action + " at " + time,
                             Toast.LENGTH_LONG).show();
+
+                    if (isTimeIn && "late".equals(body.getStatus())) {
+                        NotificationHelper.showLateTimeInAlert(CheckInOutActivity.this, name, time);
+                    }
 
                     if (!session.isLoggedIn()) {
                         etStaffNumber.setText("");

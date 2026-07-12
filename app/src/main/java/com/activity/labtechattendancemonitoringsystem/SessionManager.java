@@ -33,11 +33,20 @@ public class SessionManager {
                 .apply();
     }
 
+    public void updateProfile(String fullName, String email, String profilePictureUrl) {
+        prefs.edit()
+                .putString(KEY_FULL_NAME, fullName)
+                .putString(KEY_EMAIL, email)
+                .putString(KEY_PROFILE_PICTURE, profilePictureUrl)
+                .apply();
+    }
+
     public boolean isLoggedIn() {
         return prefs.getString(KEY_TOKEN, null) != null;
     }
 
     public String getToken() { return prefs.getString(KEY_TOKEN, null); }
+    public String getBearerToken() { return "Bearer " + getToken(); }
     public String getStaffId() { return prefs.getString(KEY_STAFF_ID, null); }
     public String getFullName() { return prefs.getString(KEY_FULL_NAME, null); }
     public String getCampus() { return prefs.getString(KEY_CAMPUS, null); }

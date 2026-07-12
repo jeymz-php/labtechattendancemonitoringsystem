@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootEditProfile"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="22dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:text="‹"
+            android:textSize="22sp"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:background="@drawable/bg_input_field"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit profile"
+            android:textColor="@color/ink"
+            android:textSize="17sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:layout_marginTop="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnBack" />
+
+        <ImageView
+            android:id="@+id/ivEditAvatar"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/bg_input_field"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_camera"
+            android:padding="20dp"
+            android:layout_marginTop="18dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <TextView
+            android:id="@+id/tvChangePhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Change photo"
+            android:textColor="@color/primary"
+            android:textSize="11.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginStart="14dp"
+            app:layout_constraintStart_toEndOf="@id/ivEditAvatar"
+            app:layout_constraintTop_toTopOf="@id/ivEditAvatar" />
+
+        <TextView
+            android:id="@+id/tvRemovePhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Remove photo"
+            android:textColor="@color/danger"
+            android:textSize="11sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toEndOf="@id/ivEditAvatar"
+            app:layout_constraintTop_toBottomOf="@id/tvChangePhoto" />
+
+        <!-- Full name -->
+        <TextView
+            android:id="@+id/lblFullName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Full Name"
+            android:textColor="@color/muted"
+            android:textSize="10.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginTop="24dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivEditAvatar" />
+
+        <EditText
+            android:id="@+id/etFullName"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_input_field"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/ink"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:inputType="textPersonName|textCapWords"
+            android:singleLine="true"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblFullName" />
+
+        <!-- Locked fields -->
+        <TextView
+            android:id="@+id/lblStudentNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Student Number (locked)"
+            android:textColor="@color/muted"
+            android:textSize="10.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginTop="14dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etFullName" />
+
+        <TextView
+            android:id="@+id/tvStudentNumberLocked"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_input_field"
+            android:paddingStart="14dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/muted"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblStudentNumber" />
+
+        <TextView
+            android:id="@+id/lblCampus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Campus (locked)"
+            android:textColor="@color/muted"
+            android:textSize="10.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginTop="14dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvStudentNumberLocked" />
+
+        <TextView
+            android:id="@+id/tvCampusLocked"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_input_field"
+            android:paddingStart="14dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/muted"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblCampus" />
+
+        <TextView
+            android:id="@+id/lblProgram"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Program (locked)"
+            android:textColor="@color/muted"
+            android:textSize="10.5sp"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_marginTop="14dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCampusLocked" />
+
+        <TextView
+            android:id="@+id/tvProgramLocked"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_input_field"
+            android:paddingStart="14dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/muted"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblProgram" />
+
+        <TextView
+            android:id="@+id/tvLockedNote"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="These fields are permanent. Contact the LabTech Office to request a change."
+            android:textColor="@color/muted"
+            android:textSize="9.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvProgramLocked" />
+
+        <Button
+            android:id="@+id/btnSaveProfile"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:text="Save changes"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary"
+            app:cornerRadius="12dp"
+            android:layout_marginTop="18dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLockedNote" />
+
+        <!-- Email change section -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/border"
+            android:layout_marginTop="26dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnSaveProfile"
+            android:id="@+id/dividerEmail" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Email address"
+            android:textColor="@color/ink"
+            android:textSize="13sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:layout_marginTop="18dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerEmail" />
+
+        <TextView
+            android:id="@+id/tvCurrentEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/muted"
+            android:textSize="11.5sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerEmail" />
+
+        <!-- Step 1: enter new email -->
+        <LinearLayout
+            android:id="@+id/emailStepOne"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="42dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerEmail">
+
+            <EditText
+                android:id="@+id/etNewEmail"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_input_field"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:hint="Enter new email address"
+                android:textColorHint="@color/muted"
+                android:textColor="@color/ink"
+                android:textSize="12.5sp"
+                android:fontFamily="@font/poppins_regular"
+                android:inputType="textEmailAddress"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/btnSendCode"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:text="Send verification code"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/primary_dark"
+                android:backgroundTint="@color/tint"
+                app:cornerRadius="12dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- Step 2: enter OTP -->
+        <LinearLayout
+            android:id="@+id/emailStepTwo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="42dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerEmail">
+
+            <TextView
+                android:id="@+id/tvOtpSentTo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter the code sent to your new email."
+                android:textColor="@color/muted"
+                android:textSize="10.5sp"
+                android:fontFamily="@font/poppins_regular"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etOtp"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_input_field"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:hint="6-digit code"
+                android:textColorHint="@color/muted"
+                android:textColor="@color/ink"
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_medium"
+                android:inputType="number"
+                android:maxLength="6"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/btnConfirmOtp"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:text="Confirm email change"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary"
+                app:cornerRadius="12dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
